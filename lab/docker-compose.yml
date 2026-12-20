@@ -1,0 +1,17 @@
+services:
+  lab:
+    build:
+      context: ..
+      dockerfile: lab/Dockerfile
+    image: pqc-oqs-lab:local
+    working_dir: /opt/pqc-lab
+    volumes:
+      - ./scripts:/opt/pqc-lab/scripts:ro
+      - ./artifacts:/opt/pqc-lab/artifacts
+    environment:
+      PQC_LAB_ROOT: /opt/pqc-lab
+      PQC_LAB_ARTIFACTS: /opt/pqc-lab/artifacts
+    ports:
+      - "4433:4433"
+      - "4434:4434"
+    command: ["bash", "/opt/pqc-lab/scripts/run-all.sh"]

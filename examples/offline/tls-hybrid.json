@@ -1,0 +1,11 @@
+{
+  "endpoint": "hybrid.example:443",
+  "protocol": "TLSv1.3",
+  "cipher": "TLS_AES_256_GCM_SHA384",
+  "group": "X25519MLKEM768",
+  "peer_certificate": {
+    "subject": "CN=hybrid.example",
+    "public_key_algorithm": "ML-DSA-65",
+    "signature_algorithm": "ML-DSA-65"
+  }
+}

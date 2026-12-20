@@ -1,0 +1,18 @@
+# OpenSSL configuration used by the lab when the image default does not
+# already activate the OQS provider. Scripts fall back to this file only
+# when `openssl list -providers` does not show PQC algorithms.
+
+openssl_conf = openssl_init
+
+[openssl_init]
+providers = provider_sect
+
+[provider_sect]
+default = default_sect
+oqsprovider = oqsprovider_sect
+
+[default_sect]
+activate = 1
+
+[oqsprovider_sect]
+activate = 1

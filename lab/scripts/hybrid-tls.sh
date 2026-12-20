@@ -29,37 +29,31 @@ CERT="${ARTIFACTS}/ed25519.crt"
 KEY="${ARTIFACTS}/ed25519.key"
 
 log "starting hybrid TLS 1.3 server on port ${HYBRID_PORT} with group X25519MLKEM768"
-openssl_cmd s_server -accept "${HYBRID_PORT}" -cert "${CERT}" -key "${KEY}" \
-  -www -tls1_3 -groups X25519MLKEM768 -quiet \
-  >"${ARTIFACTS}/s_server_hybrid.log" 2>&1 &
-echo $! > "${HYBRID_PID}"
+start_tls_server "${HYBRID_PORT}" "${CERT}" "${KEY}" "X25519MLKEM768" \
+  "${HYBRID_PID}" "${ARTIFACTS}/s_server_hybrid.log"
 
 log "starting fallback TLS 1.3 server on port ${FALLBACK_PORT} with groups X25519MLKEM768:X25519"
-openssl_cmd s_server -accept "${FALLBACK_PORT}" -cert "${CERT}" -key "${KEY}" \
-  -www -tls1_3 -groups X25519MLKEM768:X25519 -quiet \
-  >"${ARTIFACTS}/s_server_fallback.log" 2>&1 &
-echo $! > "${FALLBACK_PID}"
-
-sleep 0.6
+start_tls_server "${FALLBACK_PORT}" "${CERT}" "${KEY}" "X25519MLKEM768:X25519" \
+  "${FALLBACK_PID}" "${ARTIFACTS}/s_server_fallback.log"
 
 log "client handshake with X25519MLKEM768"
+# OpenSSL writes the negotiated group and self-signed warnings to stderr.
 openssl_cmd s_client -connect "127.0.0.1:${HYBRID_PORT}" -tls1_3 \
   -groups X25519MLKEM768 -brief </dev/null \
-  | tee "${ARTIFACTS}/client_hybrid.txt"
+  >"${ARTIFACTS}/client_hybrid.txt" 2>&1 || true
+cat "${ARTIFACTS}/client_hybrid.txt"
 
-if ! grep -Eq 'X25519MLKEM768|Negotiated TLS1.3 group: X25519MLKEM768' "${ARTIFACTS}/client_hybrid.txt"; then
-  # Some OpenSSL builds print the group on the brief summary line only.
-  if ! grep -qi 'mlkem' "${ARTIFACTS}/client_hybrid.txt"; then
-    die "hybrid handshake did not report X25519MLKEM768"
-  fi
+if ! grep -Eqi 'X25519MLKEM768|mlkem' "${ARTIFACTS}/client_hybrid.txt"; then
+  die "hybrid handshake did not report X25519MLKEM768"
 fi
 
 log "client handshake with classical X25519 fallback"
 openssl_cmd s_client -connect "127.0.0.1:${FALLBACK_PORT}" -tls1_3 \
   -groups X25519 -brief </dev/null \
-  | tee "${ARTIFACTS}/client_x25519.txt"
+  >"${ARTIFACTS}/client_x25519.txt" 2>&1 || true
+cat "${ARTIFACTS}/client_x25519.txt"
 
-if ! grep -Eqi 'X25519|Peer Temp Key' "${ARTIFACTS}/client_x25519.txt"; then
+if ! grep -Eqi 'X25519|Protocol version: TLSv1.3' "${ARTIFACTS}/client_x25519.txt"; then
   die "X25519 fallback handshake did not complete"
 fi
 

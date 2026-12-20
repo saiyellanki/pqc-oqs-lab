@@ -26,21 +26,23 @@ time_handshakes() {
   local cert="$2"
   local key="$3"
   local label="$4"
-  stop_pidfile "${PIDFILE}"
-  openssl_cmd s_server -accept "${PORT}" -cert "${cert}" -key "${key}" \
-    -www -tls1_3 -groups "${group}" -quiet \
-    >"${ARTIFACTS}/s_server_bench.log" 2>&1 &
-  echo $! > "${PIDFILE}"
-  sleep 0.5
+  start_tls_server "${PORT}" "${cert}" "${key}" "${group}" \
+    "${PIDFILE}" "${ARTIFACTS}/s_server_bench.log"
 
   local start end i
-  start="$(date +%s%N)"
+  start="$(now_ms)"
   for i in $(seq 1 "${ITERATIONS}"); do
-    openssl_cmd s_client -connect "127.0.0.1:${PORT}" -tls1_3 -groups "${group}" -brief </dev/null \
-      >/dev/null 2>&1 || die "handshake failed for ${label}"
+    if ! openssl_cmd s_client -connect "127.0.0.1:${PORT}" -tls1_3 -groups "${group}" -brief </dev/null \
+      >"${ARTIFACTS}/bench_client.txt" 2>&1; then
+      cat "${ARTIFACTS}/bench_client.txt" >&2 || true
+      die "handshake failed for ${label}"
+    fi
   done
-  end="$(date +%s%N)"
-  local elapsed_ms=$(( (end - start) / 1000000 ))
+  end="$(now_ms)"
+  local elapsed_ms=$(( end - start ))
+  if (( elapsed_ms < 1 )); then
+    elapsed_ms=1
+  fi
   printf '%s iterations=%s total_ms=%s avg_ms=%s cert_bytes=%s\n' \
     "${label}" "${ITERATIONS}" "${elapsed_ms}" "$(( elapsed_ms / ITERATIONS ))" "$(wc -c < "${cert}")"
 }

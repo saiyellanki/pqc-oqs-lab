@@ -46,5 +46,7 @@ jobs:
         uses: actions/checkout@v4
       - name: Build OQS lab image
         run: docker compose -f lab/docker-compose.yml build
+      - name: Make lab scripts executable
+        run: chmod +x lab/scripts/*.sh
       - name: Run the full lab sequence
         run: docker compose -f lab/docker-compose.yml run --rm lab

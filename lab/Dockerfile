@@ -10,10 +10,12 @@ LABEL org.opencontainers.image.title="pqc-oqs-lab" \
 WORKDIR /opt/pqc-lab
 COPY lab/scripts /opt/pqc-lab/scripts
 COPY lab/openssl-oqs.cnf /opt/pqc-lab/openssl-oqs.cnf
-RUN chmod +x /opt/pqc-lab/scripts/*.sh
+# The upstream OQS image is Alpine with BusyBox ash and no bash.
+RUN apk add --no-cache bash \
+    && chmod +x /opt/pqc-lab/scripts/*.sh
 
 ENV PQC_LAB_ROOT=/opt/pqc-lab \
     PQC_LAB_ARTIFACTS=/opt/pqc-lab/artifacts
 
 WORKDIR /opt/pqc-lab
-CMD ["/opt/pqc-lab/scripts/run-all.sh"]
+CMD ["bash", "/opt/pqc-lab/scripts/run-all.sh"]

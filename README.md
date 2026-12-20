@@ -92,7 +92,7 @@ Interactive walkthroughs:
 Run every lab script:
 
 ```bash
-docker compose -f lab/docker-compose.yml run --rm --entrypoint /opt/pqc-lab/scripts/run-all.sh lab
+docker compose -f lab/docker-compose.yml run --rm --entrypoint bash lab /opt/pqc-lab/scripts/run-all.sh
 ```
 
 The image is pinned to `openquantumsafe/oqs-ossl3` by digest.

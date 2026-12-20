@@ -26,15 +26,15 @@ run_profile() {
   local cert="$3"
   local key="$4"
   local client_groups="$5"
-  stop_pidfile "${PIDFILE}"
   log "profile ${name}: server groups=${groups}"
-  openssl_cmd s_server -accept "${PORT}" -cert "${cert}" -key "${key}" \
-    -www -tls1_3 -groups "${groups}" -quiet \
-    >"${ARTIFACTS}/s_server_agility.log" 2>&1 &
-  echo $! > "${PIDFILE}"
-  sleep 0.5
+  start_tls_server "${PORT}" "${cert}" "${key}" "${groups}" \
+    "${PIDFILE}" "${ARTIFACTS}/s_server_agility.log"
   openssl_cmd s_client -connect "127.0.0.1:${PORT}" -tls1_3 -groups "${client_groups}" -brief </dev/null \
-    | tee "${ARTIFACTS}/agility_${name}.txt"
+    >"${ARTIFACTS}/agility_${name}.txt" 2>&1 || true
+  cat "${ARTIFACTS}/agility_${name}.txt"
+  if ! grep -Eqi 'Protocol version: TLSv1.3|CONNECTION ESTABLISHED' "${ARTIFACTS}/agility_${name}.txt"; then
+    die "crypto-agility profile ${name} did not complete a TLS 1.3 handshake"
+  fi
 }
 
 # Classical profile, then hybrid profile, then PQC certificate profile.

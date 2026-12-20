@@ -14,4 +14,4 @@ services:
     ports:
       - "4433:4433"
       - "4434:4434"
-    command: ["/opt/pqc-lab/scripts/run-all.sh"]
+    command: ["bash", "/opt/pqc-lab/scripts/run-all.sh"]

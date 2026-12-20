@@ -1,0 +1,12 @@
+{
+  "endpoint": "legacy.example:443",
+  "protocol": "TLSv1.0",
+  "cipher": "AES128-SHA",
+  "group": "X25519",
+  "peer_certificate": {
+    "subject": "CN=legacy.example",
+    "public_key_algorithm": "RSA",
+    "public_key_bits": 1024,
+    "signature_algorithm": "SHA1-RSA"
+  }
+}

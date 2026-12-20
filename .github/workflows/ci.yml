@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Run pytest
+        run: python -m pytest
+
+      - name: Scan example fixtures offline
+        run: |
+          pqc-cbom scan examples/ --offline --format cli
+          pqc-cbom scan examples/ --offline --format json -o /tmp/cbom.json
+          python -c "import json; json.load(open('/tmp/cbom.json'))"
+
+      - name: Syntax-check lab shell scripts
+        run: |
+          bash -n lab/scripts/*.sh
+          chmod +x lab/scripts/*.sh
+
+  lab-scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Build OQS lab image
+        run: docker compose -f lab/docker-compose.yml build
+      - name: Run the full lab sequence
+        run: docker compose -f lab/docker-compose.yml run --rm lab

@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Lab runtime artifacts (generated keys, certs, handshake logs)
+lab/artifacts/
+lab/out/
+
+# Local environment and editor
+.env
+.env.*
+*.swp
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Agent scratchpad
+.cursorrules

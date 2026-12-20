@@ -1,0 +1,13 @@
+pqc-oqs-lab
+Copyright 2026 Saikrishna Yellanki
+
+This product includes software developed by Saikrishna Yellanki (Independent).
+
+Companion guide:
+  Yellanki, S. (2026). Adopting Better Cryptography: A Practical Guide for
+  Organizations (Version 1.1). Zenodo. https://doi.org/10.5281/zenodo.24793498
+  Licensed under CC BY 4.0.
+
+This lab uses publicly documented interfaces of OpenSSL, liboqs, and
+oqs-provider from the Open Quantum Safe project. Those projects retain
+their own licenses.

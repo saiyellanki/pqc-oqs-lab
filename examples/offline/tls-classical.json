@@ -1,0 +1,12 @@
+{
+  "endpoint": "classical.example:443",
+  "protocol": "TLSv1.3",
+  "cipher": "TLS_AES_128_GCM_SHA256",
+  "group": "X25519",
+  "peer_certificate": {
+    "subject": "CN=classical.example",
+    "public_key_algorithm": "ECDSA",
+    "public_key_bits": 256,
+    "signature_algorithm": "ECDSA-SHA256"
+  }
+}

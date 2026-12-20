@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this lab or the companion guide, please cite both works."
+title: "pqc-oqs-lab: Hands-on Post-Quantum Cryptography Lab and Starter CBOM Toolkit"
+type: software
+authors:
+  - family-names: Yellanki
+    given-names: Saikrishna
+    orcid: "https://orcid.org/0009-0006-6933-6671"
+    affiliation: Independent
+license: Apache-2.0
+repository-code: "https://github.com/saiyellanki/pqc-oqs-lab"
+url: "https://github.com/saiyellanki/pqc-oqs-lab"
+abstract: >-
+  Hands-on Open Quantum Safe lab and starter Cryptographic Bill of Materials
+  toolkit for NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), and FIPS 205 (SLH-DSA),
+  paired with the independent guide Adopting Better Cryptography.
+keywords:
+  - post-quantum cryptography
+  - ML-KEM
+  - ML-DSA
+  - SLH-DSA
+  - CBOM
+  - Open Quantum Safe
+  - X25519MLKEM768
+preferred-citation:
+  type: generic
+  title: "Adopting Better Cryptography: A Practical Guide for Organizations"
+  authors:
+    - family-names: Yellanki
+      given-names: Saikrishna
+      orcid: "https://orcid.org/0009-0006-6933-6671"
+      affiliation: Independent
+  year: 2026
+  version: "1.1"
+  doi: "10.5281/zenodo.24793498"
+  url: "https://zenodo.org/records/24793498"
+  license: CC-BY-4.0
